@@ -1,6 +1,6 @@
 ﻿using System.Text.Json.Serialization;
 
-namespace Canducci.Zip
+namespace Canducci.Zip.Models
 {
    public class ZipCodeItem
    {

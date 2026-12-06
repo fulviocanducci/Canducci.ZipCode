@@ -5,6 +5,8 @@ using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Threading.Tasks;
 using WebAppTest.Models;
+using Canducci.Zip.Models;
+using Canducci.Zip.Results;
 
 namespace WebAppTest.Controllers
 {

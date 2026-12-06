@@ -1,4 +1,6 @@
 ﻿using Canducci.Zip.Exceptions;
+using Canducci.Zip.Models;
+using Canducci.Zip.Results;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System.Collections.Generic;
 using System.Threading.Tasks;

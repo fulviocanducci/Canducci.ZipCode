@@ -1,4 +1,5 @@
 ﻿using Canducci.Zip.Exceptions;
+using Canducci.Zip.Models;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace Canducci.Zip.MSTest

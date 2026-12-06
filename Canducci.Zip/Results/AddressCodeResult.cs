@@ -1,4 +1,6 @@
-﻿namespace Canducci.Zip
+﻿using Canducci.Zip.Models;
+
+namespace Canducci.Zip.Results
 {
    public sealed class AddressCodeResult
    {

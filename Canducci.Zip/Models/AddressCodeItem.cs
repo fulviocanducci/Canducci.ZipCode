@@ -1,6 +1,7 @@
-﻿using System.Collections.Generic;
+﻿using Canducci.Zip.Results;
+using System.Collections.Generic;
 
-namespace Canducci.Zip
+namespace Canducci.Zip.Models
 {    
     public class AddressCodeItem : List<ZipCodeItem>
     {

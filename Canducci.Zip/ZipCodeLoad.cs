@@ -1,68 +1,47 @@
 ﻿using Canducci.Zip.Exceptions;
 using Canducci.Zip.Interfaces;
-using Canducci.Zip.Internals;
+using Canducci.Zip.Models;
+using Canducci.Zip.Results;
 using System;
 using System.Threading.Tasks;
 
 namespace Canducci.Zip
 {
-   public class ZipCodeLoad : IZipCodeLoad
-   {
-      internal readonly Deserialize Deserialize;
-      internal readonly Request Request;
-      internal const string Url = "http://viacep.com.br/ws/{0}/json/";
+    public class ZipCodeLoad : IZipCodeLoad
+    {
+        public ZipCodeLoad() { }
 
-      public ZipCodeLoad()
-      {
-         Deserialize = new Deserialize();
-         Request = new Request();
-      }
+        public ZipCodeResult Find(ZipCode value)
+        {
+            return Internals.Results.ToZipCode(value);
+        }
 
-      private Uri GetCreateUrl(ZipCode zipCode)
-      {
-         return new Uri(string.Format(Url, zipCode.Value));
-      }
+        public ZipCodeResult Find(string value)
+        {
+            if (ZipCode.TryParse(value, out ZipCode zipCode))
+            {
+                return Find(zipCode);
+            }
+            throw new ZipCodeException();
+        }
 
-      private ZipCodeResult GetConvertResult(string json)
-      {
-         ZipCodeItem value = Deserialize.ConvertTo<ZipCodeItem>(json);
-         return new ZipCodeResult(value);
-      }
+        public async Task<ZipCodeResult> FindAsync(ZipCode value)
+        {
+            return await Internals.Results.ToZipCodeAsync(value);
+        }
 
-      public ZipCodeResult Find(ZipCode value)
-      {
-         string json = Request.GetString(GetCreateUrl(value));
-         return GetConvertResult(json);
-      }
+        public async Task<ZipCodeResult> FindAsync(string value)
+        {
+            if (ZipCode.TryParse(value, out ZipCode zipCode))
+            {
+                return await FindAsync(zipCode);
+            }
+            throw new ZipCodeException();
+        }
 
-      public ZipCodeResult Find(string value)
-      {
-         if (ZipCode.TryParse(value, out ZipCode zipCode))
-         {
-            return Find(zipCode);
-         }
-         throw new ZipCodeException();
-      }
-
-      public async Task<ZipCodeResult> FindAsync(ZipCode value)
-      {
-         string json = await Request.GetStringAsync(GetCreateUrl(value));
-         return GetConvertResult(json);
-      }
-
-      public async Task<ZipCodeResult> FindAsync(string value)
-      {
-         if (ZipCode.TryParse(value, out ZipCode zipCode))
-         {
-            return await FindAsync(zipCode);
-         }
-         throw new ZipCodeException();
-      }
-
-      public void Dispose()
-      {
-         Deserialize?.Dispose();
-         Request?.Dispose();
-      }
-   }
+        public void Dispose()
+        {
+            GC.SuppressFinalize(this);
+        }
+    }
 }

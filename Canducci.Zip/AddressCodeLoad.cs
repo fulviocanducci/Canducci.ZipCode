@@ -1,6 +1,7 @@
 ﻿using Canducci.Zip.Exceptions;
 using Canducci.Zip.Interfaces;
-using Canducci.Zip.Internals;
+using Canducci.Zip.Models;
+using Canducci.Zip.Results;
 using System;
 using System.Threading.Tasks;
 namespace Canducci.Zip
@@ -11,7 +12,7 @@ namespace Canducci.Zip
 
         public AddressCodeResult Find(AddressCode value)
         {
-            return Results.ToAddressCode(value);
+            return Internals.Results.ToAddressCode(value);
         }
 
         public AddressCodeResult Find(ZipCodeUf uf, string city, string address)
@@ -25,7 +26,7 @@ namespace Canducci.Zip
 
         public async Task<AddressCodeResult> FindAsync(AddressCode value)
         {
-            return await Results.ToAddressCodeAsync(value);
+            return await Internals.Results.ToAddressCodeAsync(value);
         }
 
         public async Task<AddressCodeResult> FindAsync(ZipCodeUf uf, string city, string address)

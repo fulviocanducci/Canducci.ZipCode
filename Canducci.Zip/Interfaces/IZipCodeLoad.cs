@@ -1,4 +1,6 @@
-﻿using System;
+﻿using Canducci.Zip.Models;
+using Canducci.Zip.Results;
+using System;
 using System.Threading.Tasks;
 namespace Canducci.Zip.Interfaces
 {

@@ -1,6 +1,8 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Canducci.Zip.Internals;
 using System;
+using Canducci.Zip.Models;
+using Canducci.Zip.Results;
 
 namespace Canducci.Zip.MSTest
 {
