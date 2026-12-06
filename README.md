@@ -4,7 +4,7 @@
 
 [![Version](https://img.shields.io/nuget/v/Canducci.Zip.svg?style=plastic&label=version)](https://www.nuget.org/packages/Canducci.Zip/)
 [![NuGet](https://img.shields.io/nuget/dt/Canducci.Zip.svg)](https://www.nuget.org/packages/Canducci.Zip/)
-![Github Workflows](https://github.com/fulviocanducci/Canducci.ZipCode/workflows/.NET%20Core/badge.svg)
+[![Build and Test](https://github.com/fulviocanducci/Canducci.ZipCode/actions/workflows/dotnetcore.yml/badge.svg)](https://github.com/fulviocanducci/Canducci.ZipCode/actions/workflows/dotnetcore.yml)
 ## Instalação do Pacote
 
 
