@@ -1,4 +1,5 @@
 ﻿using Canducci.Zip.Exceptions;
+using Canducci.Zip.Internals;
 
 namespace Canducci.Zip.Models
 {
@@ -15,23 +16,28 @@ namespace Canducci.Zip.Models
             Address = address;
         }
 
-        internal static bool Valid(string uf, string city, string address)
+        public static AddressCode Parse(string uf, string city, string address)
         {
-            return uf.Length == 2 && city.Length > 2 && address.Length > 2;
+            return Parse(Utils.ParseZipCodeUf(uf), city, address);
         }
 
         public static AddressCode Parse(ZipCodeUf uf, string city, string address)
         {
-            if (Valid(uf.ToString(), city, address))
+            if (Utils.IsAddressValid(uf.ToString(), city, address))
             {
                 return new AddressCode(uf, city, address);
             }
             throw new AddressCodeException();
         }
 
+        public static bool TryParse(string uf, string city, string address, out AddressCode addressCode)
+        {
+            return TryParse(Utils.ParseZipCodeUf(uf), city, address, out addressCode);
+        }
+
         public static bool TryParse(ZipCodeUf uf, string city, string address, out AddressCode addressCode)
         {
-            if (Valid(uf.ToString(), city, address))
+            if (Utils.IsAddressValid(uf.ToString(), city, address))
             {
                 addressCode = new AddressCode(uf, city, address);
                 return true;

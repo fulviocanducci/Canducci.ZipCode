@@ -343,6 +343,8 @@
           const result = await source.json();
           if (result.isValid) {
             this.zips = result.value;
+          } else {
+               alert('Dados inválidos para pesquisa');
           }
           this.status = false;
         }
