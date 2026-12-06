@@ -44,34 +44,17 @@ namespace Canducci.Zip.MSTest
         }
 
         [TestMethod]
-        [ExpectedException(typeof(ZipCodeException))]
         public void TestZipCodeLoadFindException()
         {
-            try
-            {
-                _ = ZipCodeLoad.Find("");
-                _ = ZipCodeLoad.Find(ZipCode.Parse(""));
-            }
-            catch (ZipCodeException ex)
-            {
-                throw ex;
-            }
+            Assert.ThrowsExactly<ZipCodeException>(() => ZipCodeLoad.Find(""));
+            Assert.ThrowsExactly<ZipCodeException>(() => ZipCodeLoad.Find(ZipCode.Parse("")));
         }
 
-
         [TestMethod]
-        [ExpectedException(typeof(ZipCodeException))]
         public async Task TestZipCodeLoadFindAsyncException()
         {
-            try
-            {
-                _ = await ZipCodeLoad.FindAsync("");
-                _ = await ZipCodeLoad.FindAsync(ZipCode.Parse(""));
-            }
-            catch (ZipCodeException ex)
-            {
-                throw ex;
-            }
+            await Assert.ThrowsExactlyAsync<ZipCodeException>(() => ZipCodeLoad.FindAsync(""));
+            await Assert.ThrowsExactlyAsync<ZipCodeException>(() => ZipCodeLoad.FindAsync(ZipCode.Parse("")));
         }
     }
 }

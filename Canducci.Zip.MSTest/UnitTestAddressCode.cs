@@ -30,17 +30,15 @@ namespace Canducci.Zip.MSTest
         }
 
         [TestMethod]
-        [ExpectedException(typeof(AddressCodeException))]
         public void TestTestAddressCodeParseException()
         {
-            AddressCode.Parse(ZipCodeUf.SP, "", "");
+            Assert.ThrowsExactly<AddressCodeException>(() => AddressCode.Parse(ZipCodeUf.SP, "", ""));
         }
 
         [TestMethod]
-        [ExpectedException(typeof(AddressCodeException))]
         public void TestTestAddressCodeParseByUfException()
         {
-            AddressCode.Parse("SP", "", "");
+            Assert.ThrowsExactly<AddressCodeException>(() => AddressCode.Parse("SP", "", ""));
         }
 
         [TestMethod]

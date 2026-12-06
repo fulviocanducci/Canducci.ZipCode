@@ -42,32 +42,17 @@ namespace Canducci.Zip.MSTest
 
 
         [TestMethod]
-        [ExpectedException(typeof(AddressCodeException))]
         public void TestAddressCodeLoadFindException()
         {
-            try
-            {
-                AddressCodeLoad.Find(AddressCode.Parse(ZipCodeUf.SP, "", ""));
-            }
-            catch (AddressCodeException ex)
-            {
-                throw ex;
-            }
+            Assert.ThrowsExactly<AddressCodeException>(
+                () => AddressCodeLoad.Find(AddressCode.Parse(ZipCodeUf.SP, "", "")));
         }
 
         [TestMethod]
-        [ExpectedException(typeof(AddressCodeException))]
         public async Task TestAddressCodeLoadFindAsyncException()
         {
-            try
-            {
-                await AddressCodeLoad.FindAsync(AddressCode.Parse(ZipCodeUf.SP, "", ""));
-            }
-            catch (AddressCodeException ex)
-            {
-                throw ex;
-            }
-
+            await Assert.ThrowsExactlyAsync<AddressCodeException>(
+                async () => await AddressCodeLoad.FindAsync(AddressCode.Parse(ZipCodeUf.SP, "", "")));
         }
 
         [TestMethod]
@@ -93,17 +78,16 @@ namespace Canducci.Zip.MSTest
         }
 
         [TestMethod]
-        [ExpectedException(typeof(AddressCodeException))]
         public void TestAddressCodeLoadFindArgumentException()
         {
-            AddressCodeLoad.Find(ZipCodeUf.SP, "", "");
+            Assert.ThrowsExactly<AddressCodeException>(() => AddressCodeLoad.Find(ZipCodeUf.SP, "", ""));
         }
 
         [TestMethod]
-        [ExpectedException(typeof(AddressCodeException))]
         public async Task TestAddressCodeLoadFindAsyncArgumentException()
         {
-            await AddressCodeLoad.FindAsync(ZipCodeUf.SP, "", "");
+            await Assert.ThrowsExactlyAsync<AddressCodeException>(
+                async () => await AddressCodeLoad.FindAsync(ZipCodeUf.SP, "", ""));
         }
     }
 }

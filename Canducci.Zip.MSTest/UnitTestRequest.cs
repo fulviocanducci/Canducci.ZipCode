@@ -68,17 +68,10 @@ namespace Canducci.Zip.MSTest
         }
 
         [TestMethod]
-        [ExpectedException(typeof(WebException))]
         public void TestRequestZipCodeBadRequest()
         {
-            try
-            {
-                string json = Request.GetString(new Uri("https://viacep.com.br/ws//json/"));
-            }
-            catch (WebException ex)
-            {
-                throw ex;
-            }
+            Assert.ThrowsExactly<WebException>(
+                () => Request.GetString(new Uri("https://viacep.com.br/ws//json/")));
         }
 
         [TestMethod]
@@ -124,17 +117,10 @@ namespace Canducci.Zip.MSTest
 
 
         [TestMethod]
-        [ExpectedException(typeof(WebException))]
         public void TestRequestAddressCodeBadRequest()
         {
-            try
-            {
-                string json = Request.GetString(new Uri("https://viacep.com.br/ws//Porto%20Alegre/Domingos+Jose/json/"));
-            }
-            catch (WebException ex)
-            {
-                throw ex;
-            }
+            Assert.ThrowsExactly<WebException>(
+                () => Request.GetString(new Uri("https://viacep.com.br/ws//Porto%20Alegre/Domingos+Jose/json/")));
         }
 
 

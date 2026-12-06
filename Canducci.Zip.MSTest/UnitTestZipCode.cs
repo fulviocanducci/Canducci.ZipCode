@@ -12,7 +12,7 @@ namespace Canducci.Zip.MSTest
         {
             ZipCode zipCode = ZipCode.Parse("19206082");
             Assert.IsInstanceOfType(zipCode.GetType(), typeof(ZipCode).GetType());
-            Assert.AreEqual(zipCode.Value, "19206082");
+            Assert.AreEqual("19206082", zipCode.Value);
         }
 
         [TestMethod]
@@ -21,22 +21,14 @@ namespace Canducci.Zip.MSTest
             if (ZipCode.TryParse("19206082", out ZipCode zipCode))
             {
                 Assert.IsInstanceOfType(zipCode.GetType(), typeof(ZipCode).GetType());
-                Assert.AreEqual(zipCode.Value, "19206082");
+                Assert.AreEqual("19206082", zipCode.Value);
             }
         }
 
         [TestMethod]
-        [ExpectedException(typeof(ZipCodeException))]
         public void TestZipCodeParseException()
         {
-            try
-            {
-                _ = ZipCode.Parse("");
-            }
-            catch (System.Exception)
-            {
-                throw;
-            }
+            Assert.ThrowsExactly<ZipCodeException>(() => ZipCode.Parse(""));
         }
 
         [TestMethod]
