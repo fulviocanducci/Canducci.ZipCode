@@ -1,0 +1,52 @@
+
+name: Build and Publish NuGet
+
+on:
+  push:
+    branches: [ main, master ]
+    tags:
+      - 'v*'
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            9.0.x
+            10.0.x
+
+      - name: Restore
+        run: dotnet restore Canducci.ZipCode.sln
+
+      - name: Build
+        run: dotnet build Canducci.ZipCode.sln --configuration Release --no-restore
+
+      - name: Test
+        run: dotnet test Canducci.Zip.MSTest/Canducci.Zip.MSTest.csproj --configuration Release --no-build
+
+      - name: Pack Canducci.Zip
+        run: dotnet pack Canducci.Zip/Canducci.Zip.csproj --configuration Release --no-build --output ./artifacts
+
+      - name: Pack Canducci.Zip.Mvc
+        run: dotnet pack Canducci.Zip.Mvc/Canducci.Zip.Mvc.csproj --configuration Release --no-build --output ./artifacts
+
+      - name: Upload Packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: nuget-packages
+          path: artifacts/*.nupkg
+
+      - name: Publish NuGet
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          dotnet nuget push "./artifacts/*.nupkg" --api-key ${{ secrets.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate
