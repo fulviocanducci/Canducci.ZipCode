@@ -52,7 +52,7 @@ namespace WebAppTest.Controllers
                 }
                 return Json(new { IsValid = false });
             }
-            catch (System.Exception ex)
+            catch (System.Exception)
             {
                 return Json(new { IsValid = false });
             }
