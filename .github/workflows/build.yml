@@ -26,10 +26,10 @@ jobs:
             10.0.x
 
       - name: Restore
-        run: dotnet restore Canducci.ZipCode.sln
+        run: dotnet restore Canducci.Zip.sln
 
       - name: Build
-        run: dotnet build Canducci.ZipCode.sln --configuration Release --no-restore
+        run: dotnet build Canducci.Zip.sln --configuration Release --no-restore
 
       - name: Test
         run: dotnet test Canducci.Zip.MSTest/Canducci.Zip.MSTest.csproj --configuration Release --no-build
