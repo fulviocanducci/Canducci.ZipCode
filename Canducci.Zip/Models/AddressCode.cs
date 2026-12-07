@@ -1,6 +1,8 @@
 ﻿using Canducci.Zip.Exceptions;
 using Canducci.Zip.Internals;
+using System.Runtime.CompilerServices;
 
+[assembly: InternalsVisibleTo("Canducci.Zip.MSTest")]
 namespace Canducci.Zip.Models
 {
     /// <summary>Represents a validated Brazilian address used for ZIP code searches.</summary>

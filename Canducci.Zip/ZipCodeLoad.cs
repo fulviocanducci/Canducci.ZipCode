@@ -1,8 +1,10 @@
 ﻿using Canducci.Zip.Exceptions;
 using Canducci.Zip.Interfaces;
+using Canducci.Zip.Internals;
 using Canducci.Zip.Models;
 using Canducci.Zip.Results;
 using System;
+using System.Net.Http;
 using System.Threading.Tasks;
 
 namespace Canducci.Zip
@@ -10,29 +12,22 @@ namespace Canducci.Zip
     /// <summary>Provides synchronous and asynchronous ZIP code searches.</summary>
     public class ZipCodeLoad : IZipCodeLoad
     {
+        private readonly HttpClient httpClient;
+
         /// <summary>Initializes a new <see cref="ZipCodeLoad"/> instance.</summary>
-        public ZipCodeLoad() { }
-
-        /// <inheritdoc />
-        public ZipCodeResult Find(ZipCode value)
+        public ZipCodeLoad(HttpClient client)
         {
-            return Internals.Results.ToZipCode(value);
-        }
-
-        /// <inheritdoc />
-        public ZipCodeResult Find(string value)
-        {
-            if (ZipCode.TryParse(value, out ZipCode zipCode))
-            {
-                return Find(zipCode);
-            }
-            throw new ZipCodeException();
+            httpClient = client;
         }
 
         /// <inheritdoc />
         public async Task<ZipCodeResult> FindAsync(ZipCode value)
         {
-            return await Internals.Results.ToZipCodeAsync(value);
+            using (HttpResponseMessage message = await httpClient.GetAsync(Urls.Create(value)))
+            {
+                message.EnsureSuccessStatusCode();
+                return await message.ToZipCodeAsync();
+            }
         }
 
         /// <inheritdoc />
@@ -48,6 +43,7 @@ namespace Canducci.Zip
         /// <inheritdoc />
         public void Dispose()
         {
+            httpClient?.Dispose();
             GC.SuppressFinalize(this);
         }
     }

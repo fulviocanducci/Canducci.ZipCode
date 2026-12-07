@@ -6,6 +6,7 @@ namespace Canducci.Zip.Internals
     internal static class Utils
     {
         internal static Regex RegexZip = new Regex(@"^\d{8}$");
+
         internal static string OnlyNumber(string value)
         {
             return Regex.Replace(value, @"\D", "");

@@ -14,21 +14,10 @@ namespace Canducci.Zip.MSTest
         [TestInitialize()]
         public void Initial()
         {
-            ZipCodeLoad = new ZipCodeLoad();
+            ZipCodeLoad = new ZipCodeLoad(HttpClientBase.Create());
         }
 
-        [TestMethod]
-        public void TestZipCodeLoadFind()
-        {
-            ZipCodeResult zipCodeResult0 = ZipCodeLoad.Find("19206082");
-            ZipCodeResult zipCodeResult1 = ZipCodeLoad.Find(ZipCode.Parse("19206082"));
 
-            Assert.IsTrue(zipCodeResult0.IsValid);
-            Assert.IsTrue(zipCodeResult1.IsValid);
-
-            Assert.IsInstanceOfType(zipCodeResult0.Value.GetType(), typeof(ZipCodeItem).GetType());
-            Assert.IsInstanceOfType(zipCodeResult1.Value.GetType(), typeof(ZipCodeItem).GetType());
-        }
 
         [TestMethod]
         public async Task TestZipCodeLoadFindAsync()
@@ -43,12 +32,7 @@ namespace Canducci.Zip.MSTest
             Assert.IsInstanceOfType(zipCodeResult1.Value.GetType(), typeof(ZipCodeItem).GetType());
         }
 
-        [TestMethod]
-        public void TestZipCodeLoadFindException()
-        {
-            Assert.ThrowsExactly<ZipCodeException>(() => ZipCodeLoad.Find(""));
-            Assert.ThrowsExactly<ZipCodeException>(() => ZipCodeLoad.Find(ZipCode.Parse("")));
-        }
+
 
         [TestMethod]
         public async Task TestZipCodeLoadFindAsyncException()

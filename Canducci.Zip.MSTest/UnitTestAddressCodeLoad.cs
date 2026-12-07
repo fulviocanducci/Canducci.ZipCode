@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 
 namespace Canducci.Zip.MSTest
 {
+
     [TestClass]
     public class UnitTestAddressCodeLoad
     {
@@ -15,19 +16,9 @@ namespace Canducci.Zip.MSTest
         [TestInitialize]
         public void Initial()
         {
-            AddressCodeLoad = new AddressCodeLoad();
+            AddressCodeLoad = new AddressCodeLoad(HttpClientBase.Create());
         }
 
-        [TestMethod]
-        public void TestAddressCodeLoadFind()
-        {
-            AddressCodeResult addressCodeResult = AddressCodeLoad.Find(new AddressCode(ZipCodeUf.SP, "SÃO PAULO", "AVENIDA"));
-            AddressCodeItem value = addressCodeResult.Value;
-            Assert.IsTrue(addressCodeResult.IsValid);
-            Assert.IsNotNull(value);
-            Assert.IsInstanceOfType(value.GetType(), typeof(AddressCodeItem).GetType());
-            Assert.IsInstanceOfType(value.GetType(), typeof(List<ZipCodeItem>).GetType());
-        }
 
         [TestMethod]
         public async Task TestAddressCodeLoadFindAsync()
@@ -42,29 +33,12 @@ namespace Canducci.Zip.MSTest
 
 
         [TestMethod]
-        public void TestAddressCodeLoadFindException()
-        {
-            Assert.ThrowsExactly<AddressCodeException>(
-                () => AddressCodeLoad.Find(AddressCode.Parse(ZipCodeUf.SP, "", "")));
-        }
-
-        [TestMethod]
         public async Task TestAddressCodeLoadFindAsyncException()
         {
             await Assert.ThrowsExactlyAsync<AddressCodeException>(
                 async () => await AddressCodeLoad.FindAsync(AddressCode.Parse(ZipCodeUf.SP, "", "")));
         }
 
-        [TestMethod]
-        public void TestAddressCodeLoadFindArgument()
-        {
-            AddressCodeResult addressCodeResult = AddressCodeLoad.Find(ZipCodeUf.SP, "SÃO PAULO", "AVENIDA");
-            AddressCodeItem value = addressCodeResult.Value;
-            Assert.IsTrue(addressCodeResult.IsValid);
-            Assert.IsNotNull(value);
-            Assert.IsInstanceOfType(value.GetType(), typeof(AddressCodeItem).GetType());
-            Assert.IsInstanceOfType(value.GetType(), typeof(List<ZipCodeItem>).GetType());
-        }
 
         [TestMethod]
         public async Task TestAddressCodeLoadFindAsyncArgument()
@@ -75,12 +49,6 @@ namespace Canducci.Zip.MSTest
             Assert.IsNotNull(value);
             Assert.IsInstanceOfType(value.GetType(), typeof(AddressCodeItem).GetType());
             Assert.IsInstanceOfType(value.GetType(), typeof(List<ZipCodeItem>).GetType());
-        }
-
-        [TestMethod]
-        public void TestAddressCodeLoadFindArgumentException()
-        {
-            Assert.ThrowsExactly<AddressCodeException>(() => AddressCodeLoad.Find(ZipCodeUf.SP, "", ""));
         }
 
         [TestMethod]

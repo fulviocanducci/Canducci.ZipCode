@@ -3,19 +3,22 @@ using System;
 
 namespace Canducci.Zip.Internals
 {
-    internal static class Urls
+    /// <summary>Registers the ZIP code lookup service.</summary>
+    public static class Urls
     {
-        internal const string ZipCodeUrl = "http://viacep.com.br/ws/{0}/json/";
-        internal const string AddressCodeUrl = "http://viacep.com.br/ws/{0}/{1}/{2}/json/";
+        /// <summary>BaseUrl</summary>
+        public static Uri BaseUrl = new Uri("http://viacep.com.br");
+        internal const string ZipCodeUrl = "/ws/{0}/json/";
+        internal const string AddressCodeUrl = "/ws/{0}/{1}/{2}/json/";
 
-        internal static Uri CreateUrl(AddressCode value)
+        internal static string Create(AddressCode value)
         {
-            return new Uri(string.Format(AddressCodeUrl, value.Uf.ToString(), value.City, value.Address));
+            return string.Format(AddressCodeUrl, value.Uf.ToString(), value.City, value.Address);
         }
 
-        internal static Uri CreateUrl(ZipCode zipCode)
+        internal static string Create(ZipCode zipCode)
         {
-            return new Uri(string.Format(ZipCodeUrl, zipCode.Value));
+            return string.Format(ZipCodeUrl, zipCode.Value);
         }
     }
 }
